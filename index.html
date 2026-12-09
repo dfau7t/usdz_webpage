@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un mozzicone, 500 litri d'acqua</title>
+<meta name="description" content="Esperienza in realtà aumentata: quanta acqua inquina un solo mozzicone di sigaretta.">
+
+<!-- model-viewer: pinned version -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
+</head>
+<body>
+
+<model-viewer
+  src="cigarette.glb"
+  ios-src="cigarette.usdz"
+  alt="Un mozzicone di sigaretta accanto a un modello in scala con l'acqua che inquina"
+  ar
+  ar-modes="scene-viewer quick-look"
+  ar-scale="fixed"
+  camera-controls
+  touch-action="pan-y"
+  shadow-intensity="1"
+  auto-rotate>
+  <button slot="ar-button" class="ar-button">Guarda in realtà aumentata</button>
+</model-viewer>
+
+<script>
+  // Show a message if the device can't do AR
+  const viewer = document.querySelector("model-viewer");
+  viewer.addEventListener("load", () => {
+    if (!viewer.canActivateAR) {
+      document.getElementById("no-ar").classList.add("visible");
+    }
+  });
+</script>
+
+</body>
+</html>
