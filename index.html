@@ -3,12 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Un mozzicone, 500 litri d'acqua</title>
+<title>500 Litres of Water or One Cigarette</title>
 <meta name="description" content="Esperienza in realtà aumentata: quanta acqua inquina un solo mozzicone di sigaretta.">
 
 <!-- model-viewer: pinned version -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
+<style>
+  html, body { height: 100%; margin: 0; background: #cfe0e6; }
+  model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .ar-button {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    background: #0d4a5f;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.85rem 1.6rem;
+    font: 600 1rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    cursor: pointer;
+  }
+  .ar-button:focus-visible { outline: 3px solid #0f2a35; outline-offset: 3px; }
+  #no-ar {
+    display: none;
+    position: absolute;
+    left: 1rem; right: 1rem; bottom: 1.5rem;
+    text-align: center;
+    font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #0f2a35;
+  }
+  #no-ar.visible { display: block; }
+</style>
 </head>
 <body>
 
@@ -25,6 +52,8 @@
   auto-rotate>
   <button slot="ar-button" class="ar-button">Guarda in realtà aumentata</button>
 </model-viewer>
+
+<!-- <p id="no-ar">La realtà aumentata non è disponibile su questo dispositivo. Aprila da uno smartphone recente.</p> -->
 
 <script>
   // Show a message if the device can't do AR
